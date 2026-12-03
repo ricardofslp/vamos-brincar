@@ -505,7 +505,7 @@ const SAY = {
   praise: ['Muito bem!', 'Boa!', 'Fantástico!', 'Isso mesmo!', 'Excelente!', 'Uau!', 'Que espetáculo!', 'Estás a ir tão bem!', 'Acertaste!'],
   streak: ['Três seguidas! Estás imparável!', 'Mais uma! Que rapidez!', 'Estás a arrasar!'],
   idle: ['Então? Estou à espera.', 'Vá, tu consegues!', 'Precisas de ajuda? Ouve outra vez.'],
-  retry: ['Hmm… não é esse. Tenta outra vez.', 'Quase! Tenta outra vez.', 'Ups! Experimenta outro.', 'Esse não. Olha bem e tenta outra vez.'],
+  retry: ['Hmm… não é esse. Experimenta outra vez.', 'Quase! Tenta outra vez.', 'Ups! Experimenta outro.', 'Esse não. Olha bem e tenta outra vez.'],
   next: ['Próxima!', 'Agora esta.', 'Mais uma!', 'E agora?'],
   won: ['Ganhaste uma estrela!', 'Ganhaste duas estrelas!', 'Ganhaste três estrelas!'],
   rTitles: ['Boa tentativa!', 'Muito bem!', 'Fantástico!'],
@@ -541,7 +541,7 @@ const SAY = {
   dotsHow: 'Liga os pontos pela ordem dos números. Começa no um!',
   // traçar
   traceNum: 'Desenha o número', traceLetter: 'Desenha a letra',
-  traceHow: 'Segue a linha cinzenta com o dedo.', traceOut: 'Tenta ficar em cima da linha cinzenta. Vamos outra vez!',
+  traceHow: 'Segue a linha cinzenta com o dedo.', traceOut: 'O dedo tem de ficar em cima da linha cinzenta. Vamos outra vez!',
   traceMore: 'Falta um bocadinho. Continua!'
 };
 
@@ -558,9 +558,9 @@ const LEVELS = {
     { label: 'Cinco', desc: 'Agora são cinco!', instr: 'Quatro são do mesmo grupo. Encontra o intruso.', close: null, n: 5 }
   ],
   puzzle: [
-    { label: '4 peças', desc: 'Puzzles de quatro peças.', rows: 2, cols: 2 },
-    { label: '6 peças', desc: 'Puzzles de seis peças.', rows: 2, cols: 3 },
-    { label: '9 peças', desc: 'Puzzles de nove peças!', rows: 3, cols: 3 }
+    { label: '4 peças', desc: 'Quatro peças para juntar.', rows: 2, cols: 2 },
+    { label: '6 peças', desc: 'Seis peças para juntar.', rows: 2, cols: 3 },
+    { label: '9 peças', desc: 'Nove peças para juntar!', rows: 3, cols: 3 }
   ],
   shapes: [
     { label: '3 formas', desc: 'Círculos, quadrados e triângulos.', instr: 'Ouve a forma que eu digo e toca em todas.', types: ['circulo', 'quadrado', 'triangulo'], n: 9 },
@@ -594,7 +594,7 @@ const LEVELS = {
   weather: [
     { label: 'Que roupa?', desc: 'Que roupa levamos?', instr: 'Olha para o tempo e escolhe o que levamos.' },
     { label: 'Estações', desc: 'As quatro estações do ano.', instr: 'Ouve a estação e toca na imagem certa.' },
-    { label: 'Misturado', desc: 'Roupa e estações misturadas!', instr: 'Ouve bem a pergunta.' }
+    { label: 'Misturado', desc: 'Roupa e estações misturadas!', instr: 'Escuta bem a pergunta.' }
   ],
   feel: [
     { label: 'Caras', desc: 'Vamos olhar para as caras.', instr: 'Eu digo uma emoção e tu encontras a cara.', n: 3 },
@@ -737,12 +737,12 @@ const sayFindPos = (a, k) => `Encontra o ${a} ${POS[k].p}.`;
 const sayIsPos = (a, k) => `O ${a} está ${POS[k].p}.`;
 
 /* ---------- Sons ---------- */
-// [emoji, som real (audio/sfx.json), frase final, imitação da Lia se o som real faltar]
+// [emoji, som real (audio/sfx.json), frase final, imitação da Lia se o som real faltar (null: só o som real)]
 const SOUNDS = [
-  ['🐱', 'gato', 'O gato mia.', 'Miau, miau!'], ['🐶', 'cao', 'O cão ladra.', 'Ão, ão, ão!'], ['🐮', 'vaca', 'A vaca muge.', 'Muuu!'],
-  ['🦆', 'pato', 'O pato grasna.', 'Quá, quá, quá!'], ['🐔', 'galinha', 'A galinha cacareja.', 'Có, có, có!'], ['🐓', 'galo', 'O galo canta.', 'Cocorocó!'],
-  ['🐑', 'ovelha', 'A ovelha bale.', 'Méééé!'], ['🐷', 'porco', 'O porco grunhe.', 'Óinc, óinc!'], ['🐸', 'sapo', 'O sapo coaxa.', 'Croac, croac!'],
-  ['🦉', 'mocho', 'O mocho pia.', 'Uuu, uuu!'], ['🐴', 'cavalo', 'O cavalo relincha.', null], ['🦁', 'leao', 'O leão ruge.', null],
+  ['🐱', 'gato', 'O gato mia.', null], ['🐶', 'cao', 'O cão ladra.', null], ['🐮', 'vaca', 'A vaca muge.', null],
+  ['🦆', 'pato', 'O pato grasna.', null], ['🐔', 'galinha', 'A galinha cacareja.', null], ['🐓', 'galo', 'O galo canta.', null],
+  ['🐑', 'ovelha', 'A ovelha bale.', null], ['🐷', 'porco', 'O porco grunhe.', null], ['🐸', 'sapo', 'O sapo coaxa.', null],
+  ['🦉', 'mocho', 'O mocho pia.', null], ['🐴', 'cavalo', 'O cavalo relincha.', null], ['🦁', 'leao', 'O leão ruge.', null],
   ['🐝', 'abelha', 'A abelha zumbe.', null]
 ];
 // animais com sons parecidos que não aparecem juntos na mesma pergunta
