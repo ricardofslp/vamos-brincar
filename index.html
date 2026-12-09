@@ -464,7 +464,7 @@ body.on-home #lia{display:none}
    ===================================================================== */
 const T = s => ({ t: s, target: true });       // palavra-alvo: dita mais devagar
 const J = (pre, t) => ({ j: pre, t, target: true });
-const NUM = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez'];
+const NUM = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte'];
 const cap = s => s[0].toUpperCase() + s.slice(1);
 
 /* ---------- Mapa ---------- */
@@ -603,7 +603,8 @@ const LEVELS = {
   ],
   dots: [
     { label: 'Até 7', desc: 'Desenhos até sete.', pics: ['papagaio', 'casa', 'arvore', 'barco'], help: true },
-    { label: 'Até 10', desc: 'Desenhos até dez!', pics: ['peixe', 'estrela', 'coracao'], help: false }
+    { label: 'Até 10', desc: 'Desenhos até dez!', pics: ['peixe', 'estrela', 'coracao'], help: false },
+    { label: 'Até 20', desc: 'Desenhos até vinte! Conta com atenção.', pics: ['foguetao', 'gato', 'sol', 'flor'], help: false }
   ],
   trace: [
     { label: 'Números', desc: 'Vamos desenhar números.', kind: 'num', set: ['1', '2', '3', '4', '5', '6', '7', '8', '9'] },
@@ -793,6 +794,7 @@ const STORIES = [
 
 /* ---------- Ligar os pontos ---------- */
 const star = () => Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 19 : 46; return [50 + r * Math.cos(a), 54 + r * Math.sin(a)]; });
+const rays = (n, R, r) => Array.from({ length: 2 * n }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / n, d = k % 2 ? r : R; return [50 + d * Math.cos(a), 52 + d * Math.sin(a)]; });
 const heart = () => [[50, 30], [62, 14], [80, 12], [92, 28], [86, 52], [50, 88], [14, 52], [8, 28], [20, 12], [38, 14]];
 const DOTS = {
   papagaio: { pts: [[50, 6], [86, 44], [50, 94], [14, 44]], e: '🪁', say: 'É um papagaio de papel!' },
@@ -801,7 +803,11 @@ const DOTS = {
   barco: { pts: [[14, 62], [46, 62], [46, 8], [82, 62], [92, 62], [74, 90], [26, 90]], e: '⛵', say: 'É um barco!' },
   peixe: { pts: [[6, 26], [30, 48], [6, 72], [34, 64], [60, 80], [94, 50], [60, 20], [34, 36]], e: '🐟', say: 'É um peixe!' },
   estrela: { pts: star(), e: '⭐', say: 'É uma estrela!' },
-  coracao: { pts: heart(), e: '❤️', say: 'É um coração!' }
+  coracao: { pts: heart(), e: '❤️', say: 'É um coração!' },
+  foguetao: { pts: [[50, 4], [62, 18], [66, 40], [66, 64], [80, 78], [80, 94], [64, 86], [36, 86], [20, 94], [20, 78], [34, 64], [34, 40], [38, 18]], e: '🚀', say: 'É um foguetão!' },
+  gato: { pts: [[22, 30], [28, 6], [42, 22], [58, 22], [72, 6], [78, 30], [88, 48], [86, 66], [76, 80], [60, 90], [40, 90], [24, 80], [14, 66], [12, 48]], e: '🐱', say: 'É um gato!' },
+  sol: { pts: rays(8, 46, 30), e: '☀️', say: 'É um sol!' },
+  flor: { pts: rays(10, 46, 24), e: '🌼', say: 'É uma flor!' }
 };
 const sayFindDot = n => `Agora procura o número ${NUM[n]}.`;
 
@@ -847,7 +853,7 @@ function speakables() {
   Object.values(EMOS).forEach(e => { add(e.face); add(e.echo); });
   STORIES.forEach(([, s]) => add(s));
   Object.values(DOTS).forEach(d => add(d.say));
-  for (let n = 2; n <= 10; n++) add(sayFindDot(n));
+  for (let n = 2; n <= 20; n++) add(sayFindDot(n));
   Object.values(LETTER_NAMES).forEach(n => add(T(n)));
   SCENES.forEach(s => add(s.name));
   // frases inteiras do Traçar ("Desenha o número três.")
