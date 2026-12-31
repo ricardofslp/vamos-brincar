@@ -1,5 +1,5 @@
 // Guarda o jogo no telemóvel para funcionar sem internet.
-const CACHE = 'vamos-brincar-3fc593ef48';
+const CACHE = 'vamos-brincar-3f316c06a1';
 const FILES = [
   "./",
   "audio/pt.json",
